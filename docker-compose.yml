@@ -1,0 +1,16 @@
+services:
+  ara426-pulse:
+    build: .
+    container_name: ara426-pulse
+    ports:
+      - "4260:4260"
+    environment:
+      PORT: "4260"
+      CHECK_INTERVAL: "60"
+      ARA426_DB: /data/pulse.db
+    volumes:
+      - pulse_data:/data
+    restart: unless-stopped
+
+volumes:
+  pulse_data:

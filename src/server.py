@@ -7,14 +7,19 @@ from urllib.error import HTTPError, URLError
 from pathlib import Path
 import ipaddress, json, os, socket, sqlite3, threading, time
 
-ROOT = Path(__file__).resolve().parents[1]
+_BASE = Path(__file__).resolve().parent
+# Local: src/server.py -> raiz do projeto. Docker: /app/server.py -> /app.
+ROOT = _BASE.parent if (_BASE.parent / 'web').is_dir() else _BASE
 DB_PATH = Path(os.environ.get('ARA426_DB', ROOT / 'pulse.db'))
+# Privacidade: escuta só neste computador, salvo HOST explícito (ex.: Docker).
+HOST = os.environ.get('HOST', '127.0.0.1')
 PORT = int(os.environ.get('PORT', '4260'))
 INTERVAL = max(15, int(os.environ.get('CHECK_INTERVAL', '60')))
 LOCK = threading.Lock()
 
 
 def db():
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH, timeout=10)
     conn.row_factory = sqlite3.Row
     conn.execute('''CREATE TABLE IF NOT EXISTS monitors (
@@ -163,5 +168,5 @@ def monitor_loop():
 if __name__ == '__main__':
     db().close()
     threading.Thread(target=monitor_loop, daemon=True).start()
-    print(f'ARA 426 Pulse online em http://localhost:{PORT} (intervalo {INTERVAL}s)')
-    ThreadingHTTPServer(('0.0.0.0', PORT), Handler).serve_forever()
+    print(f'ARA 426 Pulse online em http://{HOST}:{PORT} (intervalo {INTERVAL}s)')
+    ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()

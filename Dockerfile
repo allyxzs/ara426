@@ -1,5 +1,7 @@
 FROM python:3.12-slim
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PORT=4260 ARA426_DB=/data/pulse.db
+# HOST=0.0.0.0 vale só dentro do contêiner (necessário p/ o mapeamento de
+# porta); quem limita o acesso no host é o docker-compose.yml (127.0.0.1).
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HOST=0.0.0.0 PORT=4260 ARA426_DB=/data/pulse.db
 WORKDIR /app
 COPY src/server.py /app/server.py
 COPY web /app/web

@@ -1,5 +1,11 @@
 __pycache__/
 *.py[cod]
+.venv/
 pulse.db
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+data/
 .env
 .DS_Store

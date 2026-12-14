@@ -3,7 +3,8 @@ services:
     build: .
     container_name: ara426-pulse
     ports:
-      - "4260:4260"
+      # Publica só no localhost do host: o painel não fica exposto na rede.
+      - "127.0.0.1:4260:4260"
     environment:
       PORT: "4260"
       CHECK_INTERVAL: "60"

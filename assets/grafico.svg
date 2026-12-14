@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Fluxo de monitoramento do ARA 426 Pulse</title>
+  <desc id="desc">Você cadastra uma URL pública; o Pulse recusa IPs privados ou locais, faz GET a cada 60 segundos sem seguir redirecionamentos, guarda as últimas 100 verificações em SQLite local e mostra tudo no painel em 127.0.0.1:4260.</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#50d9a0"/>
+    </marker>
+    <style>
+      .caixa { fill:#151824; stroke:#2a2f45; stroke-width:1.5; }
+      .destaque { fill:#171b27; stroke:#9d8cff; stroke-width:2; }
+      .titulo { font:700 19px system-ui,sans-serif; fill:#f2f3f8; }
+      .texto { font:14px system-ui,sans-serif; fill:#aab0c4; }
+      .mono { font:13px ui-monospace,monospace; fill:#50d9a0; }
+      .rotulo { font:700 12px system-ui,sans-serif; fill:#9d8cff; letter-spacing:2px; }
+    </style>
+  </defs>
+  <rect width="1200" height="430" rx="18" fill="#090b12"/>
+  <text x="48" y="52" class="rotulo">ARA 426 PULSE · COMO O MONITORAMENTO FUNCIONA</text>
+
+  <g>
+    <rect x="48" y="110" width="200" height="150" rx="14" class="caixa"/>
+    <text x="68" y="148" class="titulo">Você cadastra</text>
+    <text x="68" y="178" class="texto">nome + URL pública</text>
+    <text x="68" y="200" class="texto">de um site ou API</text>
+    <text x="68" y="232" class="mono">POST /api/monitors</text>
+  </g>
+  <path d="M248,185 L282,185" stroke="#50d9a0" stroke-width="2.5" marker-end="url(#seta)"/>
+
+  <g>
+    <rect x="290" y="110" width="210" height="150" rx="14" class="destaque"/>
+    <text x="310" y="148" class="titulo">Validação</text>
+    <text x="310" y="178" class="texto">resolve o DNS e recusa</text>
+    <text x="310" y="200" class="texto">IPs privados, locais ou</text>
+    <text x="310" y="222" class="texto">não globais; sem</text>
+    <text x="310" y="244" class="texto">credenciais na URL</text>
+  </g>
+  <path d="M500,185 L534,185" stroke="#50d9a0" stroke-width="2.5" marker-end="url(#seta)"/>
+
+  <g>
+    <rect x="542" y="110" width="210" height="150" rx="14" class="caixa"/>
+    <text x="562" y="148" class="titulo">Verificação</text>
+    <text x="562" y="178" class="texto">GET a cada 60 s</text>
+    <text x="562" y="200" class="texto">(mínimo 15 s), timeout</text>
+    <text x="562" y="222" class="texto">de 8 s, sem seguir</text>
+    <text x="562" y="244" class="texto">redirecionamentos</text>
+  </g>
+  <path d="M752,185 L786,185" stroke="#50d9a0" stroke-width="2.5" marker-end="url(#seta)"/>
+
+  <g>
+    <rect x="794" y="110" width="170" height="150" rx="14" class="caixa"/>
+    <text x="814" y="148" class="titulo">SQLite local</text>
+    <text x="814" y="178" class="texto">status, latência e</text>
+    <text x="814" y="200" class="texto">horário das últimas</text>
+    <text x="814" y="222" class="texto">100 verificações</text>
+    <text x="814" y="244" class="mono">pulse.db</text>
+  </g>
+  <path d="M964,185 L998,185" stroke="#50d9a0" stroke-width="2.5" marker-end="url(#seta)"/>
+
+  <g>
+    <rect x="1006" y="110" width="146" height="150" rx="14" class="destaque"/>
+    <text x="1024" y="148" class="titulo">Painel</text>
+    <text x="1024" y="178" class="texto">disponibilidade</text>
+    <text x="1024" y="200" class="texto">e latência</text>
+    <text x="1024" y="232" class="mono">127.0.0.1</text>
+    <text x="1024" y="252" class="mono">:4260</text>
+  </g>
+
+  <path d="M647,260 L647,330 L395,330 L395,268" fill="none" stroke="#9d8cff" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#seta)"/>
+  <text x="470" y="356" class="texto">o ciclo se repete no intervalo configurado, sempre a partir da sua máquina</text>
+  <text x="48" y="398" class="texto">200–399 = operacional · erro HTTP ou falha de conexão = indisponível · nenhum dado sai da máquina, exceto o GET aos sites que você cadastrou</text>
+</svg>
